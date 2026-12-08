@@ -6,8 +6,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from pathlib import Path
-from preprocessing import make_cleaner
+#from preprocessing import make_cleaner
+import sys
+from pathlib import Path
 
+CURRENT_DIR = Path(__file__).resolve().parent
+
+if str(CURRENT_DIR) not in sys.path:
+    sys.path.insert(0, str(CURRENT_DIR))
+
+from preprocessing import make_cleaner
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_DIR = BASE_DIR / "Dataset"
