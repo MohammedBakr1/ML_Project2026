@@ -242,3 +242,9 @@ def render():
 
     with tab_compare:
         _render_comparison_tab(models, image, arr)
+
+    st.warning(
+        "These models are weak: on unseen photo sessions their test accuracy is only "
+        "~27-31% (random guess = 20%) because the RGB histogram ignores digits and patterns. "
+        "Treat the predictions as a demo, not as a reliable answer."
+    )
