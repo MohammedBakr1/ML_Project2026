@@ -208,7 +208,7 @@ All three models were tuned across the three feature sets (`raw`, `hist`, `pca`)
  [ 0, 38,  0,  0, 22],
  [10,  5,  0,  0, 45],
  [ 2, 38,  0,  0, 20],
- [ 0,  0,  0,  0, 55]]
+ [21,  0, 10,  0, 24]]
 ```
 
 ### 5. Comparison & Discussion
