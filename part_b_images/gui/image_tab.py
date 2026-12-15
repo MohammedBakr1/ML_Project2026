@@ -201,7 +201,8 @@ def _render_comparison_tab(models, image: Image.Image | None, arr: np.ndarray | 
     if available_per_class:
         with st.expander("Per-Class Metrics (Precision, Recall, F1)"):
             chosen = st.selectbox("Model for per-class breakdown", list(available_per_class.keys()))
-            st.dataframe(pd.read_csv(available_per_class[chosen]), hide_index=True, use_container_width=True)
+            per_class_df = pd.read_csv(available_per_class[chosen]).rename(columns={"Unnamed: 0": "Class"})
+            st.dataframe(per_class_df, hide_index=True, use_container_width=True)
 
     available_cms = {
         name: RESULTS_DIR / fname
