@@ -12,7 +12,10 @@ if CURRENT_DIR not in sys.path:
 
 from model_comparison import render_model_comparison
 
-st.set_page_config(page_title="Real Estate Price Prediction", layout="wide")
+try:
+    st.set_page_config(page_title="Real Estate Price Prediction", layout="wide")
+except st.errors.StreamlitAPIException:
+    pass
 
 PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
 

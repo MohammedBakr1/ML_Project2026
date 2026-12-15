@@ -206,11 +206,14 @@ def display_confusion_matrix(model_name):
     plt.close(fig)
 
 
-st.set_page_config(
-    page_title="Part C",
-    page_icon="",
-    layout="wide",
-)
+try:
+    st.set_page_config(
+        page_title="Part C",
+        page_icon="",
+        layout="wide",
+    )
+except st.errors.StreamlitAPIException:
+    pass
 
 st.title("Arabic Customer Reviews - Sentiment Analysis")
 
