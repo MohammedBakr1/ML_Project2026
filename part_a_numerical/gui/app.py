@@ -110,8 +110,16 @@ with prediction_tab:
             "City": city,
         }])
         try:
-            prediction = pipeline.predict(input_data)[0]
-            st.success(f"Estimated Property Price: {prediction:,.2f} EGP")
+            prediction = float(pipeline.predict(input_data)[0])
+            if prediction <= 0:
+                st.warning(
+                    "The model produced a non-positive estimate for these inputs "
+                    f"({prediction:,.2f} EGP). This can happen with Linear Regression "
+                    "on atypical inputs (e.g. very small area). Try another model "
+                    "or adjust the inputs."
+                )
+            else:
+                st.success(f"Estimated Property Price: {prediction:,.2f} EGP")
             with st.expander("View Input Details"):
                 st.dataframe(input_data, use_container_width=True)
         except Exception as exc:
